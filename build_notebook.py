@@ -32,30 +32,26 @@ cells = [
     code("%%writefile qminer.py\n" + SRC),
 
     code("%%bash\n"
-         "# --- SLOW-IT-DOWN + SWAP-DODGE sweep: hold N days, no overnight financing ---\n"
-         "# spread still charged (placeholder 10bp); keep full distribution (MIN_SHARPE=0, ic_t>=3)\n"
-         "for R in 1 5 10 20; do\n"
-         "  echo \"===== REBAL=$R days =====\"\n"
-         "  QMINER_MODE=ftmo QMINER_REBAL=$R QMINER_SWAP_DODGE=1 \\\n"
-         "  QMINER_POP=240 QMINER_GENERATIONS=14 QMINER_MIN_SHARPE=0 QMINER_MIN_EDGE_COST=0 \\\n"
-         "  python qminer.py 2>&1 | tail -4\n"
-         "done"),
+         "# The search now optimizes formula + holding-horizon + concentration TOGETHER.\n"
+         "# Two cost scenarios; horizon self-selects inside each. (MIN_SHARPE=0 keeps the full\n"
+         "# ranked distribution so we see the best even if it doesn't clear 1.0; ic_t>=3 kept.)\n"
+         "echo '===== REALISTIC (swap ON, 10bp) ====='\n"
+         "QMINER_MODE=ftmo QMINER_POP=300 QMINER_GENERATIONS=20 \\\n"
+         " QMINER_MIN_SHARPE=0 QMINER_MIN_EDGE_COST=0 python qminer.py 2>&1 | tail -6\n"
+         "cp /kaggle/working/candidates_ftmo.csv /kaggle/working/candidates_realistic.csv\n"
+         "echo '===== SWAP-DODGED (swap OFF, 10bp) ====='\n"
+         "QMINER_MODE=ftmo QMINER_SWAP_DODGE=1 QMINER_POP=300 QMINER_GENERATIONS=20 \\\n"
+         " QMINER_MIN_SHARPE=0 QMINER_MIN_EDGE_COST=0 python qminer.py 2>&1 | tail -6\n"
+         "cp /kaggle/working/candidates_ftmo.csv /kaggle/working/candidates_swapdodge.csv"),
 
     code("import pandas as pd, os\n"
-         "rows=[]\n"
-         "for R in [1,5,10,20]:\n"
-         "    f=f'/kaggle/working/candidates_ftmo_r{R}.csv'\n"
+         "for name in ['realistic','swapdodge']:\n"
+         "    f=f'/kaggle/working/candidates_{name}.csv'\n"
          "    d=pd.read_csv(f) if os.path.exists(f) else pd.DataFrame()\n"
+         "    print(f'\\n===== {name.upper()} — {len(d)} candidates =====')\n"
          "    if len(d):\n"
-         "        t=d.iloc[0]\n"
-         "        rows.append(dict(rebal_days=R, n_candidates=len(d), best_net_sharpe=t.net_sharpe,\n"
-         "                         gross_sharpe=t.gross_sharpe, turnover=t.turnover, ic_t=t.ic_t,\n"
-         "                         ann_net_ret_pct=t.ann_net_ret_pct))\n"
-         "    else:\n"
-         "        rows.append(dict(rebal_days=R, n_candidates=0))\n"
-         "summary=pd.DataFrame(rows)\n"
-         "print('HORIZON SWEEP (swap-dodged, 10bp spread):'); print(summary.to_string(index=False))\n"
-         "summary"),
+         "        print('horizon (rebal_days) chosen by search:', d.rebal_days.value_counts().to_dict())\n"
+         "        print(d[['expr','net_sharpe','gross_sharpe','turnover','rebal_days','ls_pct','ic_t']].head(12).to_string(index=False))"),
 ]
 
 nb = {

@@ -104,7 +104,9 @@ if os.environ.get("QMINER_SWAP_DODGE", "0") == "1":     # model an intraday-flat
 rng = np.random.default_rng(SEED)
 TRADING_DAYS = 252
 DAILY_RET = None   # 1-day forward return panel (P&L), set in main
-FWD_N = None       # N-day forward return panel (for IC/sign), set in main
+CLOSE = None       # close panel, for per-candidate N-day IC, set in main
+REBAL_CHOICES = [1, 2, 3, 5, 10, 20]   # holding horizon is SEARCHED per candidate, not hardcoded
+LS_CHOICES = [0.1, 0.2, 0.3]           # book concentration (quintile/decile) is searched too
 
 # --------------------------------------------------------------------------- #
 # 1. DATA
@@ -212,35 +214,34 @@ def mutate(node, depth=3):
 # 4. THE COST-FIRST GATE — score a signal via a real net long/short portfolio
 # --------------------------------------------------------------------------- #
 
-def score_signal(sig):
-    """Score a signal by a REAL long/short book that rebalances every REBAL days (holds in between).
-    P&L uses daily returns (DAILY_RET); IC/sign use the N-day horizon (FWD_N). Uses module globals."""
+def score_signal(sig, rebal=1, ls_pct=0.20):
+    """Score a signal by a REAL long/short book that rebalances every `rebal` days (holds between).
+    P&L uses daily returns (DAILY_RET); IC/sign use the candidate's own N-day horizon. Module globals."""
     sig = sig.replace([np.inf, -np.inf], np.nan)
     valid = sig.notna().sum(axis=1) >= 8
     sig = sig[valid]
     if len(sig) < 300:
         return None
 
-    fwdv = FWD_N.reindex(sig.index)
+    fwdv = (CLOSE.shift(-rebal) / CLOSE - 1.0).reindex(sig.index)   # candidate's own horizon
     ic = sig.rank(axis=1).corrwith(fwdv.rank(axis=1), axis=1).dropna()
     if len(ic) < 250 or ic.std() == 0:
         return None
     ic_mean = ic.mean()
-    n_reb = max(1, len(ic) // REBAL)                 # independent rebalances (for IC t-stat)
+    n_reb = max(1, len(ic) // rebal)                 # independent rebalances (for IC t-stat)
     ic_t = ic_mean / ic.std() * np.sqrt(n_reb)
     sign = 1.0 if ic_mean >= 0 else -1.0
 
-    # target weights each day, dollar-neutral equal-weight quintiles
+    # target weights each day, dollar-neutral equal-weight top/bottom ls_pct
     r = (sign * sig).rank(axis=1, pct=True)
-    p = CFG["long_short_pct"]
-    long_, short = (r >= 1 - p).astype(float), (r <= p).astype(float)
+    long_, short = (r >= 1 - ls_pct).astype(float), (r <= ls_pct).astype(float)
     tw = long_.div(long_.sum(axis=1).replace(0, np.nan), axis=0) \
          - short.div(short.sum(axis=1).replace(0, np.nan), axis=0)
     tw = tw.fillna(0.0)
 
-    # rebalance only every REBAL days: hold weights in between -> turnover drops ~1/REBAL
-    if REBAL > 1:
-        hold = (np.arange(len(tw)) % REBAL) != 0
+    # rebalance only every `rebal` days: hold weights in between -> turnover drops ~1/rebal
+    if rebal > 1:
+        hold = (np.arange(len(tw)) % rebal) != 0
         w = tw.mask(pd.Series(hold, index=tw.index), axis=0).ffill().fillna(0.0)
     else:
         w = tw
@@ -273,19 +274,40 @@ def score_signal(sig):
         "ann_net_ret_pct": round(float(net.mean() * TRADING_DAYS * 100), 2),
         "turnover": round(float(turnover.mean()), 3),
         "edge_cost_ratio": round(float(edge_cost_ratio), 2),
-        "rebal_days": REBAL,
+        "rebal_days": int(rebal),
+        "ls_pct": round(float(ls_pct), 2),
         "sign": int(sign),
         "n_days": int(len(ic)),
         "passed": bool(passed),
         "_sig": sig,
     }
 
-def evaluate(node, F):
+# --- genome = formula + execution knobs (horizon + concentration), all searched together ---
+def rand_genome():
+    return {"expr": rand_expr(3),
+            "rebal": int(rng.choice(REBAL_CHOICES)),
+            "ls": float(rng.choice(LS_CHOICES))}
+
+def mutate_genome(g):
+    h = dict(g)
+    roll = rng.random()
+    if roll < 0.6:
+        h["expr"] = mutate(g["expr"])          # change the formula
+    elif roll < 0.8:
+        h["rebal"] = int(rng.choice(REBAL_CHOICES))   # change the holding horizon
+    else:
+        h["ls"] = float(rng.choice(LS_CHOICES))       # change book concentration
+    return h
+
+def genome_key(g):
+    return f"{expr_str(g['expr'])}|r{g['rebal']}|ls{g['ls']}"
+
+def evaluate(g, F):
     try:
-        sig = apply_op(node, F)
+        sig = apply_op(g["expr"], F)
         if not isinstance(sig, pd.DataFrame):
             return None
-        return score_signal(sig)
+        return score_signal(sig, g["rebal"], g["ls"])
     except Exception:
         return None
 
@@ -294,34 +316,38 @@ def evaluate(node, F):
 # --------------------------------------------------------------------------- #
 
 def genetic_search(F):
-    pop = [rand_expr(3) for _ in range(POP)]
+    pop = [rand_genome() for _ in range(POP)]
     hall = {}
     for gen in range(GENERATIONS):
         scored = []
-        for node in pop:
-            m = evaluate(node, F)
+        for g in pop:
+            m = evaluate(g, F)
             if m is None:
                 continue
-            key = expr_str(node)
-            scored.append((m["net_sharpe"], key, m, node))
+            key = genome_key(g)
+            scored.append((m["net_sharpe"], key, m, g))
             if m["passed"] and (key not in hall or m["net_sharpe"] > hall[key][0]["net_sharpe"]):
-                hall[key] = (m, node)
+                hall[key] = (m, g)
         scored.sort(key=lambda x: x[0], reverse=True)
         elite = [s[3] for s in scored[:max(10, POP // 10)]]
         best = scored[0][0] if scored else float("nan")
-        print(f"  gen {gen:2d}: evaluated {len(scored):4d}  passing_total {len(hall):3d}  best_net_sharpe {best:.2f}")
+        r_at_best = f"r{scored[0][3]['rebal']}" if scored else "-"
+        print(f"  gen {gen:2d}: evaluated {len(scored):4d}  passing_total {len(hall):3d}  "
+              f"best_net_sharpe {best:.2f} ({r_at_best})")
         if not elite:
-            elite = [rand_expr(3) for _ in range(10)]
+            elite = [rand_genome() for _ in range(10)]
         nxt = list(elite)
         while len(nxt) < POP:
             roll = rng.random()
             if roll < 0.6:
-                nxt.append(mutate(elite[rng.integers(len(elite))]))
+                nxt.append(mutate_genome(elite[rng.integers(len(elite))]))
             elif roll < 0.85 and len(elite) >= 2:
                 a, b = elite[rng.integers(len(elite))], elite[rng.integers(len(elite))]
-                nxt.append((str(rng.choice(BINARY)), a, b))
+                nxt.append({"expr": (str(rng.choice(BINARY)), a["expr"], b["expr"]),
+                            "rebal": int(rng.choice([a["rebal"], b["rebal"]])),
+                            "ls": float(rng.choice([a["ls"], b["ls"]]))})
             else:
-                nxt.append(rand_expr(3))
+                nxt.append(rand_genome())
         pop = nxt
     return hall
 
@@ -381,10 +407,11 @@ def llm_stage(F, n=40):
         node = parse_expr(it.get("expr", ""))
         if node is None:
             continue
-        m = evaluate(node, F)
+        g = {"expr": node, "rebal": REBAL, "ls": CFG["long_short_pct"]}
+        m = evaluate(g, F)
         if m and m["passed"]:
             m["_why"] = it.get("why", "")
-            hall[expr_str(node)] = (m, node)
+            hall[genome_key(g)] = (m, g)
     print(f"  LLM produced {len(hall)} passing candidates")
     return hall
 
@@ -395,26 +422,25 @@ def llm_stage(F, n=40):
 def dedup_and_save(hall):
     ranked = sorted(hall.values(), key=lambda mv: mv[0]["net_sharpe"], reverse=True)
     kept = []
-    for m, node in ranked:
+    for m, g in ranked:
         sig_stack = m["_sig"].stack()
         if any(pd.notna(c) and abs(c) > DEDUP_IC
                for c in [sig_stack.corr(km["_sig"].stack()) for km, _ in kept]):
             continue
-        kept.append((m, node))
+        kept.append((m, g))
 
     rows = []
-    for m, node in kept:
+    for m, g in kept:
         row = {k: v for k, v in m.items() if not k.startswith("_")}
-        row["expr"] = expr_str(node)
+        row["expr"] = expr_str(g["expr"])
         row["why"] = m.get("_why", "")
         rows.append(row)
     cols = ["expr", "net_sharpe", "gross_sharpe", "ann_net_ret_pct", "ic_mean", "ic_t",
-            "turnover", "edge_cost_ratio", "rebal_days", "sign", "n_days", "why"]
+            "turnover", "edge_cost_ratio", "rebal_days", "ls_pct", "sign", "n_days", "why"]
     df = pd.DataFrame(rows, columns=cols)   # keeps header even when empty (no read_csv crash)
-    tag = f"{MODE}_r{REBAL}"                 # horizon in filename so sweeps don't clobber
-    csv_path = os.path.join(OUT_DIR, f"candidates_{tag}.csv")
+    csv_path = os.path.join(OUT_DIR, f"candidates_{MODE}.csv")
     df.to_csv(csv_path, index=False)
-    df.to_json(os.path.join(OUT_DIR, f"candidates_{tag}.json"), orient="records", indent=2)
+    df.to_json(os.path.join(OUT_DIR, f"candidates_{MODE}.json"), orient="records", indent=2)
     return df, csv_path
 
 # --------------------------------------------------------------------------- #
@@ -422,16 +448,17 @@ def dedup_and_save(hall):
 # --------------------------------------------------------------------------- #
 
 def main():
-    global DAILY_RET, FWD_N
-    print(f"=== qminer  mode={MODE}  rebal={REBAL}d  swap_dodge={CFG['swap_annual_pct']==0}  "
+    global DAILY_RET, CLOSE
+    print(f"=== qminer  mode={MODE}  swap_dodge={CFG['swap_annual_pct']==0}  "
           f"pop={POP}  gens={GENERATIONS}  use_llm={USE_LLM} ===")
+    print(f"Searching: formula + horizon {REBAL_CHOICES}d + concentration {LS_CHOICES} per candidate")
     print(f"Universe: {len(CFG['universe'])} symbols | cost: {CFG['roundtrip_spread_bp']}bp rt + "
           f"{CFG['swap_annual_pct']}%/yr swap | gate: net_sharpe>={CFG['min_net_sharpe']}, "
           f"ic_t>={CFG['min_ic_t']}, edge/cost>={CFG['min_edge_cost_ratio']}")
     print("Loading data...")
     F, close, universe = load_panel(CFG["universe"], START)
+    CLOSE = close
     DAILY_RET = close.shift(-1) / close - 1.0        # position at t earns t->t+1 (no look-ahead)
-    FWD_N = close.shift(-REBAL) / close - 1.0         # N-day horizon for IC/sign
     print(f"  loaded {len(universe)} tickers, {len(close)} days "
           f"({close.index[0].date()} -> {close.index[-1].date()})")
 
