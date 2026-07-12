@@ -95,8 +95,16 @@ for _k, _env in [("min_net_sharpe", "QMINER_MIN_SHARPE"),
     if _env in os.environ:
         CFG[_k] = float(os.environ[_env])
 
+# slow-it-down + swap-dodge levers
+REBAL = int(os.environ.get("QMINER_REBAL", str(CFG["rebalance_days"])))  # hold N days between rebalances
+CFG["rebalance_days"] = REBAL
+if os.environ.get("QMINER_SWAP_DODGE", "0") == "1":     # model an intraday-flattened / no-financing book
+    CFG["swap_annual_pct"] = 0.0
+
 rng = np.random.default_rng(SEED)
 TRADING_DAYS = 252
+DAILY_RET = None   # 1-day forward return panel (P&L), set in main
+FWD_N = None       # N-day forward return panel (for IC/sign), set in main
 
 # --------------------------------------------------------------------------- #
 # 1. DATA
@@ -125,9 +133,7 @@ def load_panel(tickers, start):
         "oc_ret":   (close - open_) / open_.replace(0, np.nan),
         "gap":      (open_ - close.shift(1)) / close.shift(1),
     }
-    h = CFG["rebalance_days"]
-    fwd = close.shift(-h) / close - 1.0   # known at t, realized t->t+h; no look-ahead
-    return fields, fwd, common
+    return fields, close, common
 
 # --------------------------------------------------------------------------- #
 # 2. OPERATORS (the L2 language)
@@ -206,30 +212,42 @@ def mutate(node, depth=3):
 # 4. THE COST-FIRST GATE — score a signal via a real net long/short portfolio
 # --------------------------------------------------------------------------- #
 
-def score_signal(sig, fwd):
+def score_signal(sig):
+    """Score a signal by a REAL long/short book that rebalances every REBAL days (holds in between).
+    P&L uses daily returns (DAILY_RET); IC/sign use the N-day horizon (FWD_N). Uses module globals."""
     sig = sig.replace([np.inf, -np.inf], np.nan)
     valid = sig.notna().sum(axis=1) >= 8
-    sig, fwdv = sig[valid], fwd[valid]
-    if len(sig) < 250:
+    sig = sig[valid]
+    if len(sig) < 300:
         return None
 
+    fwdv = FWD_N.reindex(sig.index)
     ic = sig.rank(axis=1).corrwith(fwdv.rank(axis=1), axis=1).dropna()
     if len(ic) < 250 or ic.std() == 0:
         return None
     ic_mean = ic.mean()
-    ic_t = ic_mean / ic.std() * np.sqrt(len(ic))
+    n_reb = max(1, len(ic) // REBAL)                 # independent rebalances (for IC t-stat)
+    ic_t = ic_mean / ic.std() * np.sqrt(n_reb)
     sign = 1.0 if ic_mean >= 0 else -1.0
 
+    # target weights each day, dollar-neutral equal-weight quintiles
     r = (sign * sig).rank(axis=1, pct=True)
     p = CFG["long_short_pct"]
-    long_ = (r >= 1 - p).astype(float)
-    short = (r <= p).astype(float)
-    w = long_.div(long_.sum(axis=1).replace(0, np.nan), axis=0) \
-        - short.div(short.sum(axis=1).replace(0, np.nan), axis=0)
-    w = w.fillna(0.0)
+    long_, short = (r >= 1 - p).astype(float), (r <= p).astype(float)
+    tw = long_.div(long_.sum(axis=1).replace(0, np.nan), axis=0) \
+         - short.div(short.sum(axis=1).replace(0, np.nan), axis=0)
+    tw = tw.fillna(0.0)
 
-    gross = (w * fwdv).sum(axis=1)
-    turnover = w.diff().abs().sum(axis=1).fillna(0.0)
+    # rebalance only every REBAL days: hold weights in between -> turnover drops ~1/REBAL
+    if REBAL > 1:
+        hold = (np.arange(len(tw)) % REBAL) != 0
+        w = tw.mask(pd.Series(hold, index=tw.index), axis=0).ffill().fillna(0.0)
+    else:
+        w = tw
+
+    daily = DAILY_RET.reindex(sig.index)
+    gross = (w * daily).sum(axis=1)                  # daily P&L of the held book
+    turnover = w.diff().abs().sum(axis=1).fillna(0.0)  # nonzero only on rebalance days
     gross_expo = w.abs().sum(axis=1)
 
     spread = CFG["roundtrip_spread_bp"] / 1e4
@@ -237,11 +255,10 @@ def score_signal(sig, fwd):
     cost = turnover * spread + gross_expo * swap_daily
     net = gross - cost
 
-    ann = TRADING_DAYS / CFG["rebalance_days"]
-    net_sharpe = float(net.mean() / net.std() * np.sqrt(ann)) if net.std() > 0 else 0.0
-    gross_sharpe = float(gross.mean() / gross.std() * np.sqrt(ann)) if gross.std() > 0 else 0.0
-    edge_per_reb, cost_per_reb = abs(gross.mean()), cost.mean()
-    edge_cost_ratio = edge_per_reb / cost_per_reb if cost_per_reb > 0 else np.inf
+    net_sharpe = float(net.mean() / net.std() * np.sqrt(TRADING_DAYS)) if net.std() > 0 else 0.0
+    gross_sharpe = float(gross.mean() / gross.std() * np.sqrt(TRADING_DAYS)) if gross.std() > 0 else 0.0
+    daily_edge, daily_cost = gross.mean(), cost.mean()
+    edge_cost_ratio = daily_edge / daily_cost if daily_cost > 0 else np.inf
 
     passed = (net_sharpe >= CFG["min_net_sharpe"]
               and abs(ic_t) >= CFG["min_ic_t"]
@@ -253,21 +270,22 @@ def score_signal(sig, fwd):
         "gross_sharpe": round(gross_sharpe, 3),
         "ic_mean": round(float(ic_mean), 4),
         "ic_t": round(float(ic_t), 2),
-        "ann_net_ret_pct": round(float(net.mean() * ann * 100), 2),
+        "ann_net_ret_pct": round(float(net.mean() * TRADING_DAYS * 100), 2),
         "turnover": round(float(turnover.mean()), 3),
         "edge_cost_ratio": round(float(edge_cost_ratio), 2),
+        "rebal_days": REBAL,
         "sign": int(sign),
         "n_days": int(len(ic)),
         "passed": bool(passed),
         "_sig": sig,
     }
 
-def evaluate(node, F, fwd):
+def evaluate(node, F):
     try:
         sig = apply_op(node, F)
         if not isinstance(sig, pd.DataFrame):
             return None
-        return score_signal(sig, fwd)
+        return score_signal(sig)
     except Exception:
         return None
 
@@ -275,13 +293,13 @@ def evaluate(node, F, fwd):
 # 5. GENETIC SEARCH
 # --------------------------------------------------------------------------- #
 
-def genetic_search(F, fwd):
+def genetic_search(F):
     pop = [rand_expr(3) for _ in range(POP)]
     hall = {}
     for gen in range(GENERATIONS):
         scored = []
         for node in pop:
-            m = evaluate(node, F, fwd)
+            m = evaluate(node, F)
             if m is None:
                 continue
             key = expr_str(node)
@@ -338,7 +356,7 @@ def parse_expr(s):
     except Exception:
         return None
 
-def llm_stage(F, fwd, n=40):
+def llm_stage(F, n=40):
     """Ask a local Ollama model (localhost, in-notebook) for expressions in our grammar."""
     import requests
     grammar = ("Fields: close,ret1,vol,dolvol,hl_range,oc_ret,gap. "
@@ -363,7 +381,7 @@ def llm_stage(F, fwd, n=40):
         node = parse_expr(it.get("expr", ""))
         if node is None:
             continue
-        m = evaluate(node, F, fwd)
+        m = evaluate(node, F)
         if m and m["passed"]:
             m["_why"] = it.get("why", "")
             hall[expr_str(node)] = (m, node)
@@ -391,11 +409,12 @@ def dedup_and_save(hall):
         row["why"] = m.get("_why", "")
         rows.append(row)
     cols = ["expr", "net_sharpe", "gross_sharpe", "ann_net_ret_pct", "ic_mean", "ic_t",
-            "turnover", "edge_cost_ratio", "sign", "n_days", "why"]
+            "turnover", "edge_cost_ratio", "rebal_days", "sign", "n_days", "why"]
     df = pd.DataFrame(rows, columns=cols)   # keeps header even when empty (no read_csv crash)
-    csv_path = os.path.join(OUT_DIR, f"candidates_{MODE}.csv")
+    tag = f"{MODE}_r{REBAL}"                 # horizon in filename so sweeps don't clobber
+    csv_path = os.path.join(OUT_DIR, f"candidates_{tag}.csv")
     df.to_csv(csv_path, index=False)
-    df.to_json(os.path.join(OUT_DIR, f"candidates_{MODE}.json"), orient="records", indent=2)
+    df.to_json(os.path.join(OUT_DIR, f"candidates_{tag}.json"), orient="records", indent=2)
     return df, csv_path
 
 # --------------------------------------------------------------------------- #
@@ -403,20 +422,24 @@ def dedup_and_save(hall):
 # --------------------------------------------------------------------------- #
 
 def main():
-    print(f"=== qminer  mode={MODE}  pop={POP}  gens={GENERATIONS}  use_llm={USE_LLM} ===")
+    global DAILY_RET, FWD_N
+    print(f"=== qminer  mode={MODE}  rebal={REBAL}d  swap_dodge={CFG['swap_annual_pct']==0}  "
+          f"pop={POP}  gens={GENERATIONS}  use_llm={USE_LLM} ===")
     print(f"Universe: {len(CFG['universe'])} symbols | cost: {CFG['roundtrip_spread_bp']}bp rt + "
           f"{CFG['swap_annual_pct']}%/yr swap | gate: net_sharpe>={CFG['min_net_sharpe']}, "
           f"ic_t>={CFG['min_ic_t']}, edge/cost>={CFG['min_edge_cost_ratio']}")
     print("Loading data...")
-    F, fwd, universe = load_panel(CFG["universe"], START)
-    print(f"  loaded {len(universe)} tickers, {len(fwd)} days "
-          f"({fwd.index[0].date()} -> {fwd.index[-1].date()})")
+    F, close, universe = load_panel(CFG["universe"], START)
+    DAILY_RET = close.shift(-1) / close - 1.0        # position at t earns t->t+1 (no look-ahead)
+    FWD_N = close.shift(-REBAL) / close - 1.0         # N-day horizon for IC/sign
+    print(f"  loaded {len(universe)} tickers, {len(close)} days "
+          f"({close.index[0].date()} -> {close.index[-1].date()})")
 
     print("Brute-force genetic search...")
-    hall = genetic_search(F, fwd)
+    hall = genetic_search(F)
     if USE_LLM:
         print("LLM hypothesis stage...")
-        hall.update(llm_stage(F, fwd))
+        hall.update(llm_stage(F))
 
     print(f"Dedup ({len(hall)} raw passers) + save...")
     df, path = dedup_and_save(hall)
