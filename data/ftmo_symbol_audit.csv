@@ -1,0 +1,168 @@
+symbol,class,path,rt_spread_bp,spread_points,swap_long,swap_short,swap_mode,swap_long_ann_pct,swap_short_ann_pct,contract_size,volume_min,digits,trade_mode,bid,ask
+EURUSD,Forex,Forex\EURUSD,0.526,6,-10.93,0.22,points,-3.5,0.07,100000.0,0.01,5,closeonly,1.14141,1.14147
+GBPUSD,Forex,Forex\GBPUSD,0.896,12,-4.91,-5.85,points,-1.34,-1.59,100000.0,0.01,5,closeonly,1.33956,1.33968
+USDCHF,Forex,Forex\USDCHF,1.236,10,1.1,-14.66,points,0.5,-6.62,100000.0,0.01,5,closeonly,0.80869,0.80879
+USDJPY,Forex,Forex\USDJPY,0.866,14,1.77,-21.01,points,0.4,-4.74,100000.0,0.01,3,closeonly,161.728,161.742
+USDCAD,Forex,Forex\USDCAD,1.13,16,0.4,-12.28,points,0.1,-3.17,100000.0,0.01,5,closeonly,1.4155,1.41566
+AUDUSD,Forex,Forex\AUDUSD,1.294,9,-3.23,-6.66,points,-1.7,-3.5,100000.0,0.01,5,closeonly,0.69528,0.69537
+AUDNZD,Forex,Forex\AUDNZD,3.067,37,0.9,-9.36,points,0.27,-2.83,100000.0,0.01,5,closeonly,1.20611,1.20648
+AUDCAD,Forex,Forex\AUDCAD,2.642,26,1.07,-9.61,points,0.4,-3.56,100000.0,0.01,5,closeonly,0.98413,0.98439
+AUDCHF,Forex,Forex\AUDCHF,3.201,18,1.48,-10.96,points,0.96,-7.11,100000.0,0.01,5,closeonly,0.56223,0.56241
+AUDJPY,Forex,Forex\AUDJPY,2.49,28,2.62,-15.59,points,0.85,-5.06,100000.0,0.01,3,closeonly,112.446,112.474
+CHFJPY,Forex,Forex\CHFJPY,2.35,47,-10.56,0.67,points,-1.93,0.12,100000.0,0.01,3,closeonly,199.966,200.013
+EURGBP,Forex,Forex\EURGBP,1.995,17,-8.75,0.13,points,-3.75,0.06,100000.0,0.01,5,closeonly,0.85199,0.85216
+EURAUD,Forex,Forex\EURAUD,1.888,31,-16.84,1.71,points,-3.74,0.38,100000.0,0.01,5,closeonly,1.64143,1.64174
+EURCHF,Forex,Forex\EURCHF,2.817,26,0.55,-12.08,points,0.22,-4.78,100000.0,0.01,5,closeonly,0.92299,0.92325
+EURJPY,Forex,Forex\EURJPY,2.113,39,0.92,-12.54,points,0.18,-2.48,100000.0,0.01,3,closeonly,184.593,184.632
+EURNZD,Forex,Forex\EURNZD,2.777,55,-7.63,-2.46,points,-1.41,-0.45,100000.0,0.01,5,closeonly,1.97995,1.9805000000000001
+EURCAD,Forex,Forex\EURCAD,2.166,35,-3.72,-4.32,points,-0.84,-0.98,100000.0,0.01,5,closeonly,1.61557,1.61592
+GBPCHF,Forex,Forex\GBPCHF,2.861,31,1.61,-22.44,points,0.54,-7.56,100000.0,0.01,5,closeonly,1.08323,1.08354
+GBPJPY,Forex,Forex\GBPJPY,1.892,41,3.69,-27.94,points,0.62,-4.71,100000.0,0.01,3,closeonly,216.643,216.684
+CADCHF,Forex,Forex\CADCHF,3.676,21,0.44,-7.1,points,0.28,-4.54,100000.0,0.01,5,closeonly,0.57122,0.57143
+CADJPY,Forex,Forex\CADJPY,2.276,26,0.61,-7.64,points,0.19,-2.44,100000.0,0.01,3,closeonly,114.246,114.272
+GBPAUD,Forex,Forex\GBPAUD,2.336,45,-10.27,-3.5,points,-1.95,-0.66,100000.0,0.01,5,closeonly,1.92637,1.92682
+GBPCAD,Forex,Forex\GBPCAD,2.162,41,0.73,-17.28,points,0.14,-3.33,100000.0,0.01,5,closeonly,1.8960599999999999,1.8964699999999999
+GBPNZD,Forex,Forex\GBPNZD,2.883,67,0.15,-16.55,points,0.02,-2.6,100000.0,0.01,5,closeonly,2.3237,2.32437
+NZDCAD,Forex,Forex\NZDCAD,3.554,29,-1.22,-3.54,points,-0.55,-1.58,100000.0,0.01,5,closeonly,0.81579,0.81608
+NZDCHF,Forex,Forex\NZDCHF,4.719,22,0.52,-6.59,points,0.41,-5.16,100000.0,0.01,5,closeonly,0.46606,0.46628
+NZDJPY,Forex,Forex\NZDJPY,3.218,30,0.85,-7.76,points,0.33,-3.04,100000.0,0.01,3,closeonly,93.213,93.243
+NZDUSD,Forex,Forex\NZDUSD,2.082,12,-4.63,-0.5,points,-2.93,-0.32,100000.0,0.01,5,closeonly,0.57636,0.57648
+EURCZK,Exotics,Exotics\EURCZK,,0,-24.43,0.2,points,,,100000.0,0.01,4,closeonly,0.0,0.0
+EURHUF,Exotics,Exotics\EURHUF,,0,-57.22,8.36,points,,,100000.0,0.01,3,closeonly,0.0,0.0
+EURNOK,Exotics,Exotics\EURNOK,,0,-109.33,11.93,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+EURPLN,Exotics,Exotics\EURPLN,,0,-40.04,3.4,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDCZK,Exotics,Exotics\USDCZK,,0,-9.88,-9.26,points,,,100000.0,0.01,4,closeonly,0.0,0.0
+USDHKD,Exotics,Exotics\USDHKD,,0,1.5,-47.28,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDHUF,Exotics,Exotics\USDHUF,,0,-33.59,3.66,points,,,100000.0,0.01,3,closeonly,0.0,0.0
+USDILS,Exotics,Exotics\USDILS,,0,1.36,-26.11,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDMXN,Exotics,Exotics\USDMXN,,0,-323.27,15.09,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDNOK,Exotics,Exotics\USDNOK,,0,-42.83,-3.95,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDPLN,Exotics,Exotics\USDPLN,,0,-14.39,-6.01,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDSEK,Exotics,Exotics\USDSEK,,0,7.18,-87.1,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDZAR,Exotics,Exotics\USDZAR,,0,-293.4,22.27,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDSGD,Exotics,Exotics\USDSGD,,0,0.97,-15.88,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+USDCNH,Exotics,Exotics\USDCNH,,0,4.46,-75.24,points,,,100000.0,0.01,5,closeonly,0.0,0.0
+GER40.cash,Cash CFD,Cash CFD\GER40.cash,,0,-426.28,-27.21,points,,,1.0,0.01,2,closeonly,0.0,0.0
+UK100.cash,Cash CFD,Cash CFD\UK100.cash,,0,-236.15,10.9,points,,,1.0,0.01,2,closeonly,0.0,0.0
+US100.cash,Cash CFD,Cash CFD\US100.cash,,0,-645.63,26.87,points,,,1.0,0.01,2,closeonly,0.0,0.0
+US30.cash,Cash CFD,Cash CFD\US30.cash,,0,-1139.46,47.42,points,,,1.0,0.01,2,closeonly,0.0,0.0
+US500.cash,Cash CFD,Cash CFD\US500.cash,0.791,60,-163.44,6.48,points,-7.87,0.31,1.0,0.01,2,closeonly,7580.45,7581.05
+AUS200.cash,Cash II CFD,Cash II CFD\AUS200.cash,,0,-216.71,13.51,points,,,1.0,0.01,2,closeonly,0.0,0.0
+EU50.cash,Cash II CFD,Cash II CFD\EU50.cash,,0,-106.56,-6.8,points,,,1.0,0.01,2,closeonly,0.0,0.0
+FRA40.cash,Cash II CFD,Cash II CFD\FRA40.cash,,0,-141.36,-9.02,points,,,1.0,0.01,2,closeonly,0.0,0.0
+HK50.cash,Cash II CFD,Cash II CFD\HK50.cash,,0,-445.26,3.95,points,,,1.0,0.01,2,closeonly,0.0,0.0
+JP225.cash,Cash II CFD,Cash II CFD\JP225.cash,,0,-870.78,-373.19,points,,,10.0,0.01,2,closeonly,0.0,0.0
+N25.cash,Cash II CFD,Cash II CFD\N25.cash,,0,-10.7,1.13,points,,,1.0,0.01,2,closeonly,0.0,0.0
+SPN35.cash,Cash II CFD,Cash II CFD\SPN35.cash,,0,-142.28,-207.48,points,,,1.0,0.01,2,closeonly,0.0,0.0
+US2000.cash,Cash II CFD,Cash II CFD\US2000.cash,,0,-60.64,-1.59,points,,,1.0,0.01,2,closeonly,0.0,0.0
+UKOIL.cash,Cash II CFD,Cash II CFD\UKOIL.cash,,0,-15.67,1.75,points,,,100.0,0.01,3,closeonly,0.0,0.0
+USOIL.cash,Cash II CFD,Cash II CFD\USOIL.cash,,0,7.23,-39.04,points,,,100.0,0.01,3,closeonly,0.0,0.0
+XAUUSD,Metals CFD,Metals CFD\XAUUSD,,0,-65.77,-23.55,points,,,100.0,0.01,2,closeonly,0.0,0.0
+XAUAUD,Metals CFD,Metals CFD\XAUAUD,,0,-97.92,-28.33,points,,,100.0,0.01,2,closeonly,0.0,0.0
+XAUEUR,Metals CFD,Metals CFD\XAUEUR,,0,-35.84,-19.58,points,,,100.0,0.01,2,closeonly,0.0,0.0
+XAGAUD,Metals CFD,Metals CFD\XAGAUD,,0,-14.39,2.95,points,,,5000.0,0.01,3,closeonly,0.0,0.0
+XAGEUR,Metals CFD,Metals CFD\XAGEUR,,0,-5.31,0.64,points,,,5000.0,0.01,3,closeonly,0.0,0.0
+XAGUSD,Metals CFD,Metals CFD\XAGUSD,,0,-15.34,0.12,points,,,5000.0,0.01,3,closeonly,0.0,0.0
+XPDUSD,Metals CFD,Metals CFD\XPDUSD,,0,-46.56,-22.6,points,,,100.0,0.01,2,closeonly,0.0,0.0
+XPTUSD,Metals CFD,Metals CFD\XPTUSD,,0,-60.24,-28.94,points,,,100.0,0.01,2,closeonly,0.0,0.0
+XCUUSD,Metals CFD,Metals CFD\XCUUSD,,0,-17.31,2.47,points,,,100.0,0.01,2,closeonly,0.0,0.0
+AAPL,Equities I CFD,Equities I CFD\AAPL,,0,-7.18,-5.68,points,,,1.0,1.0,2,closeonly,0.0,0.0
+AMZN,Equities I CFD,Equities I CFD\AMZN,,0,-5.58,-4.41,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BABA,Equities I CFD,Equities I CFD\BABA,,0,-2.49,-1.97,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BAC,Equities I CFD,Equities I CFD\BAC,,0,-1.34,-1.06,points,,,1.0,1.0,2,closeonly,0.0,0.0
+GOOG,Equities I CFD,Equities I CFD\GOOG,,0,-8.22,-6.5,points,,,1.0,1.0,2,closeonly,0.0,0.0
+MSFT,Equities I CFD,Equities I CFD\MSFT,,0,-8.78,-6.94,points,,,1.0,1.0,2,closeonly,0.0,0.0
+NFLX,Equities I CFD,Equities I CFD\NFLX,,0,-1.73,-1.37,points,,,1.0,1.0,2,closeonly,0.0,0.0
+NVDA,Equities I CFD,Equities I CFD\NVDA,,0,-4.68,-3.7,points,,,1.0,1.0,2,closeonly,0.0,0.0
+PFE,Equities I CFD,Equities I CFD\PFE,,0,-0.55,-0.43,points,,,1.0,1.0,2,closeonly,0.0,0.0
+RACE,Equities I CFD,Equities I CFD\RACE,,0,-8.59,-6.8,points,,,1.0,1.0,2,closeonly,0.0,0.0
+T,Equities I CFD,Equities I CFD\T,,0,-0.48,-0.38,points,,,1.0,1.0,2,closeonly,0.0,0.0
+TSLA,Equities I CFD,Equities I CFD\TSLA,,0,-9.03,-7.14,points,,,1.0,1.0,2,closeonly,0.0,0.0
+V,Equities I CFD,Equities I CFD\V,,0,-7.94,-6.28,points,,,1.0,1.0,2,closeonly,0.0,0.0
+WMT,Equities I CFD,Equities I CFD\WMT,,0,-2.59,-2.05,points,,,1.0,1.0,2,closeonly,0.0,0.0
+ZM,Equities I CFD,Equities I CFD\ZM,,0,-2.0,-1.58,points,,,1.0,1.0,2,closeonly,0.0,0.0
+META,Equities I CFD,Equities I CFD\META,,0,-13.82,-10.93,points,,,1.0,1.0,2,closeonly,0.0,0.0
+GE,Equities I CFD,Equities I CFD\GE,,0,-8.15,-6.45,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BA,Equities I CFD,Equities I CFD\BA,,0,-5.15,-4.08,points,,,1.0,1.0,2,closeonly,0.0,0.0
+RTX,Equities I CFD,Equities I CFD\RTX,,0,-4.47,-3.53,points,,,1.0,1.0,2,closeonly,0.0,0.0
+LMT,Equities I CFD,Equities I CFD\LMT,,0,-12.09,-9.56,points,,,1.0,1.0,2,closeonly,0.0,0.0
+PLTR,Equities I CFD,Equities I CFD\PLTR,,0,-3.03,-2.4,points,,,1.0,1.0,2,closeonly,0.0,0.0
+AMD,Equities I CFD,Equities I CFD\AMD,,0,-11.86,-9.38,points,,,1.0,1.0,2,closeonly,0.0,0.0
+INTC,Equities I CFD,Equities I CFD\INTC,,0,-2.52,-2.0,points,,,1.0,1.0,2,closeonly,0.0,0.0
+QCOM,Equities I CFD,Equities I CFD\QCOM,,0,-4.27,-3.38,points,,,1.0,1.0,2,closeonly,0.0,0.0
+AVGO,Equities I CFD,Equities I CFD\AVGO,,0,-8.91,-7.04,points,,,1.0,1.0,2,closeonly,0.0,0.0
+CSCO,Equities I CFD,Equities I CFD\CSCO,,0,-2.61,-2.06,points,,,1.0,1.0,2,closeonly,0.0,0.0
+JNJ,Equities I CFD,Equities I CFD\JNJ,,0,-6.03,-4.77,points,,,1.0,1.0,2,closeonly,0.0,0.0
+MCD,Equities I CFD,Equities I CFD\MCD,,0,-6.37,-5.04,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SBUX,Equities I CFD,Equities I CFD\SBUX,,0,-2.38,-1.88,points,,,1.0,1.0,2,closeonly,0.0,0.0
+KO,Equities I CFD,Equities I CFD\KO,,0,-1.91,-1.51,points,,,1.0,1.0,2,closeonly,0.0,0.0
+MSTR,Equities I CFD,Equities I CFD\MSTR,,0,-2.15,-1.7,points,,,1.0,1.0,2,closeonly,0.0,0.0
+GME,Equities I CFD,Equities I CFD\GME,,0,-0.5,-0.39,points,,,1.0,1.0,2,closeonly,0.0,0.0
+NKE,Equities I CFD,Equities I CFD\NKE,,0,-0.98,-0.78,points,,,1.0,1.0,2,closeonly,0.0,0.0
+CVX,Equities I CFD,Equities I CFD\CVX,,0,-4.03,-3.19,points,,,1.0,1.0,2,closeonly,0.0,0.0
+FDX,Equities I CFD,Equities I CFD\FDX,,0,-7.1,-5.61,points,,,1.0,1.0,2,closeonly,0.0,0.0
+JPM,Equities I CFD,Equities I CFD\JPM,,0,-7.57,-5.99,points,,,1.0,1.0,2,closeonly,0.0,0.0
+DIS,Equities I CFD,Equities I CFD\DIS,,0,-2.21,-1.75,points,,,1.0,1.0,2,closeonly,0.0,0.0
+GM,Equities I CFD,Equities I CFD\GM,,0,-1.75,-1.38,points,,,1.0,1.0,2,closeonly,0.0,0.0
+IBM,Equities I CFD,Equities I CFD\IBM,,0,-6.92,-5.47,points,,,1.0,1.0,2,closeonly,0.0,0.0
+ARM,Equities I CFD,Equities I CFD\ARM,,0,-6.84,-5.41,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SNOW,Equities I CFD,Equities I CFD\SNOW,,0,-5.97,-4.72,points,,,1.0,1.0,2,closeonly,0.0,0.0
+ASML,Equities I CFD,Equities I CFD\ASML,,0,-40.51,-32.04,points,,,1.0,1.0,2,closeonly,0.0,0.0
+AZN,Equities I CFD,Equities I CFD\AZN,,0,-4.32,-3.42,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BRK.B,Equities I CFD,Equities I CFD\BRK.B,,0,-11.34,-8.97,points,,,1.0,1.0,2,closeonly,0.0,0.0
+XOM,Equities I CFD,Equities I CFD\XOM,,0,-3.23,-2.55,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SPCX,Equities I CFD,Equities I CFD\SPCX,,0,-3.35,-2.65,points,,,1.0,1.0,2,closeonly,0.0,0.0
+AIRF,Equities II CFD,Equities II CFD\AIRF,,0,-0.22,-0.17,points,,,1.0,1.0,2,closeonly,0.0,0.0
+ALVG,Equities II CFD,Equities II CFD\ALVG,,0,-7.21,-5.43,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BAYGn,Equities II CFD,Equities II CFD\BAYGn,,0,-0.86,-0.65,points,,,1.0,1.0,2,closeonly,0.0,0.0
+DBKGn,Equities II CFD,Equities II CFD\DBKGn,,0,-0.53,-0.4,points,,,1.0,1.0,2,closeonly,0.0,0.0
+IBE,Equities II CFD,Equities II CFD\IBE,,0,-0.36,-0.27,points,,,1.0,1.0,2,closeonly,0.0,0.0
+LVMH,Equities II CFD,Equities II CFD\LVMH,,0,-8.42,-6.34,points,,,1.0,1.0,2,closeonly,0.0,0.0
+VOWG_p,Equities II CFD,Equities II CFD\VOWG_p,,0,-1.22,-0.92,points,,,1.0,1.0,2,closeonly,0.0,0.0
+TTE,Equities II CFD,Equities II CFD\TTE,,0,-1.17,-0.88,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SAN,Equities II CFD,Equities II CFD\SAN,,0,-20.62,-15.54,points,,,1.0,1.0,4,closeonly,0.0,0.0
+ADSGn,Equities II CFD,Equities II CFD\ADSGn,,0,-3.1,-2.33,points,,,1.0,1.0,2,closeonly,0.0,0.0
+BMW,Equities II CFD,Equities II CFD\BMW,,0,-0.99,-0.75,points,,,1.0,1.0,2,closeonly,0.0,0.0
+MBG,Equities II CFD,Equities II CFD\MBG,,0,-0.75,-0.57,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SIEGn,Equities II CFD,Equities II CFD\SIEGn,,0,-4.67,-3.52,points,,,1.0,1.0,2,closeonly,0.0,0.0
+COCOA.c,Agriculture,Agriculture\COCOA.c,,0,-20.17,3.09,points,,,1.0,1.0,1,closeonly,0.0,0.0
+COFFEE.c,Agriculture,Agriculture\COFFEE.c,,0,1.4,-9.75,points,,,1.0,1.0,2,closeonly,0.0,0.0
+CORN.c,Agriculture,Agriculture\CORN.c,,0,-19.57,3.47,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SOYBEAN.c,Agriculture,Agriculture\SOYBEAN.c,,0,-25.85,3.1,points,,,1.0,1.0,2,closeonly,0.0,0.0
+WHEAT.c,Agriculture,Agriculture\WHEAT.c,,0,-25.45,4.36,points,,,1.0,1.0,2,closeonly,0.0,0.0
+COTTON.c,Agriculture,Agriculture\COTTON.c,,0,-4.07,0.75,points,,,1.0,1.0,2,closeonly,0.0,0.0
+SUGAR.c,Agriculture,Agriculture\SUGAR.c,,0,-0.83,0.15,points,,,1.0,1.0,2,closeonly,0.0,0.0
+NATGAS.cash,Commodities,Commodities\NATGAS.cash,,0,-1.3,0.23,points,,,1000.0,0.01,3,closeonly,0.0,0.0
+HEATOIL.c,Commodities,Commodities\HEATOIL.c,,0,0.33,-1.82,points,,,100.0,0.01,3,closeonly,0.0,0.0
+DXY.cash,Cash III CFD,Cash III CFD\DXY.cash,,0,-21.93,0.91,points,,,100.0,0.01,3,closeonly,0.0,0.0
+ADAUSD,Crypto I CFD,Crypto I CFD\ADAUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+BTCUSD,Crypto I CFD,Crypto I CFD\BTCUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1.0,0.01,2,closeonly,0.0,0.0
+DASHUSD,Crypto I CFD,Crypto I CFD\DASHUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000.0,0.01,2,closeonly,0.0,0.0
+DOTUSD,Crypto I CFD,Crypto I CFD\DOTUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10000.0,0.01,3,closeonly,0.0,0.0
+ETHUSD,Crypto I CFD,Crypto I CFD\ETHUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10.0,0.01,2,closeonly,0.0,0.0
+LTCUSD,Crypto I CFD,Crypto I CFD\LTCUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+XRPUSD,Crypto I CFD,Crypto I CFD\XRPUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10000.0,0.01,5,closeonly,0.0,0.0
+BCHUSD,Crypto I CFD,Crypto I CFD\BCHUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+SOLUSD,Crypto I CFD,Crypto I CFD\SOLUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+AVAUSD,Crypto I CFD,Crypto I CFD\AVAUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000.0,0.01,2,closeonly,0.0,0.0
+ETCUSD,Crypto I CFD,Crypto I CFD\ETCUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000.0,0.01,3,closeonly,0.0,0.0
+DOGEUSD,Crypto II CFD,Crypto II CFD\DOGEUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,5,closeonly,0.0,0.0
+NEOUSD,Crypto II CFD,Crypto II CFD\NEOUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000.0,0.01,2,closeonly,0.0,0.0
+XMRUSD,Crypto II CFD,Crypto II CFD\XMRUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+BNBUSD,Crypto II CFD,Crypto II CFD\BNBUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+SANUSD,Crypto II CFD,Crypto II CFD\SANUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+LNKUSD,Crypto II CFD,Crypto II CFD\LNKUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000.0,0.01,3,closeonly,0.0,0.0
+NERUSD,Crypto II CFD,Crypto II CFD\NERUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10000.0,0.01,3,closeonly,0.0,0.0
+ALGUSD,Crypto II CFD,Crypto II CFD\ALGUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+ICPUSD,Crypto II CFD,Crypto II CFD\ICPUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10000.0,0.01,3,closeonly,0.0,0.0
+AAVUSD,Crypto II CFD,Crypto II CFD\AAVUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100.0,0.01,2,closeonly,0.0,0.0
+BARUSD,Crypto II CFD,Crypto II CFD\BARUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,5,closeonly,0.0,0.0
+GALUSD,Crypto II CFD,Crypto II CFD\GALUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000000.0,0.01,5,closeonly,0.0,0.0
+GRTUSD,Crypto II CFD,Crypto II CFD\GRTUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000000.0,0.01,5,closeonly,0.0,0.0
+IMXUSD,Crypto II CFD,Crypto II CFD\IMXUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+MANUSD,Crypto II CFD,Crypto II CFD\MANUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+VECUSD,Crypto II CFD,Crypto II CFD\VECUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,1000000.0,0.01,5,closeonly,0.0,0.0
+XLMUSD,Crypto II CFD,Crypto II CFD\XLMUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+UNIUSD,Crypto II CFD,Crypto II CFD\UNIUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,10000.0,0.01,4,closeonly,0.0,0.0
+FETUSD,Crypto II CFD,Crypto II CFD\FETUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0
+XTZUSD,Crypto II CFD,Crypto II CFD\XTZUSD,,0,-30.0,-30.0,interest_current,-30.0,-30.0,100000.0,0.01,4,closeonly,0.0,0.0

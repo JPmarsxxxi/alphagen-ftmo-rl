@@ -1,0 +1,6 @@
+# local tooling (Kaggle installs its own env)
+pandas
+numpy
+yfinance
+kaggle
+MetaTrader5   # Windows only; for export_ftmo_costs.py

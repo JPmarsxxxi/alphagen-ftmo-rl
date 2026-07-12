@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+results/
+qminer_out/
+data/ftmo_costs.json
+*_clean.ipynb
+kernel-metadata.json
+.env
