@@ -31,29 +31,18 @@ cells = [
 
     code("%%writefile qminer.py\n" + SRC),
 
-    code("# --- brute-force run (FTMO mode) ---\n"
+    code("# --- brute-force run (FTMO mode, real placeholder costs) ---\n"
          "!QMINER_MODE=ftmo QMINER_POP=260 QMINER_GENERATIONS=16 QMINER_USE_LLM=0 python qminer.py"),
 
+    code("# --- GROSS CEILING diagnostic: zero cost, keep whole distribution (ic_t>=3) ---\n"
+         "# Answers: is a weak net result a COST problem or a SIGNAL problem? (your playbook rule)\n"
+         "!QMINER_MODE=ftmo QMINER_POP=260 QMINER_GENERATIONS=16 QMINER_USE_LLM=0 \\\n"
+         " QMINER_ZERO_COST=1 QMINER_MIN_SHARPE=0 QMINER_MIN_EDGE_COST=0 python qminer.py\n"
+         "import shutil; shutil.copy('/kaggle/working/candidates_ftmo.csv','/kaggle/working/ceiling_ftmo.csv')"),
+
     code("import pandas as pd\n"
-         "df = pd.read_csv('/kaggle/working/candidates_ftmo.csv')\n"
-         "print(f'{len(df)} candidates')\n"
-         "df.head(30)"),
-
-    md("## Optional: LLM hypothesis stage (in-notebook, localhost — no ngrok)\n"
-       "Enable GPU on this kernel, then run the cell below. Reuses your ApplyPilot model.\n"
-       "First run: point `QMINER_LLM_MODEL` at a model your Ollama can pull "
-       "(align with your ApplyPilot Modelfile for `gemma4:e4b-json`)."),
-
-    code("# install + serve Ollama inside the kernel, then re-run with the LLM producer ON\n"
-         "import subprocess, time, os\n"
-         "!curl -fsSL https://ollama.com/install.sh | sh >/dev/null 2>&1\n"
-         "subprocess.Popen(['ollama','serve'])\n"
-         "time.sleep(6)\n"
-         "MODEL = os.environ.get('QMINER_LLM_MODEL','gemma4:e4b-json')\n"
-         "!ollama pull {MODEL}\n"
-         "!QMINER_MODE=ftmo QMINER_POP=260 QMINER_GENERATIONS=16 QMINER_USE_LLM=1 "
-         "QMINER_LLM_MODEL={MODEL} python qminer.py\n"
-         "import pandas as pd; pd.read_csv('/kaggle/working/candidates_ftmo.csv').head(30)"),
+         "print('GROSS CEILING (zero-cost) — top signals by gross Sharpe:')\n"
+         "pd.read_csv('/kaggle/working/ceiling_ftmo.csv').head(30)"),
 ]
 
 nb = {

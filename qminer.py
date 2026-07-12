@@ -85,6 +85,16 @@ for cand in (os.path.join(HERE, "data", "ftmo_costs.json"),
         print(f"Loaded real FTMO costs from {cand}: {CFG['roundtrip_spread_bp']}bp / {CFG['swap_annual_pct']}%")
         break
 
+# diagnostic / gate overrides via env (e.g. QMINER_ZERO_COST=1 for the gross ceiling)
+if os.environ.get("QMINER_ZERO_COST", "0") == "1":
+    CFG["roundtrip_spread_bp"] = 0.0
+    CFG["swap_annual_pct"] = 0.0
+for _k, _env in [("min_net_sharpe", "QMINER_MIN_SHARPE"),
+                 ("min_ic_t", "QMINER_MIN_IC_T"),
+                 ("min_edge_cost_ratio", "QMINER_MIN_EDGE_COST")]:
+    if _env in os.environ:
+        CFG[_k] = float(os.environ[_env])
+
 rng = np.random.default_rng(SEED)
 TRADING_DAYS = 252
 
@@ -380,11 +390,9 @@ def dedup_and_save(hall):
         row["expr"] = expr_str(node)
         row["why"] = m.get("_why", "")
         rows.append(row)
-    df = pd.DataFrame(rows)
-    if len(df):
-        cols = ["expr", "net_sharpe", "gross_sharpe", "ann_net_ret_pct", "ic_mean", "ic_t",
-                "turnover", "edge_cost_ratio", "sign", "n_days", "why"]
-        df = df[[c for c in cols if c in df.columns]]
+    cols = ["expr", "net_sharpe", "gross_sharpe", "ann_net_ret_pct", "ic_mean", "ic_t",
+            "turnover", "edge_cost_ratio", "sign", "n_days", "why"]
+    df = pd.DataFrame(rows, columns=cols)   # keeps header even when empty (no read_csv crash)
     csv_path = os.path.join(OUT_DIR, f"candidates_{MODE}.csv")
     df.to_csv(csv_path, index=False)
     df.to_json(os.path.join(OUT_DIR, f"candidates_{MODE}.json"), orient="records", indent=2)
