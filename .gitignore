@@ -6,3 +6,4 @@ data/ftmo_costs.json
 *_clean.ipynb
 kernel-metadata.json
 .env
+results_ag/
