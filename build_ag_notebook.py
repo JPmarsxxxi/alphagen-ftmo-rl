@@ -60,7 +60,8 @@ cells = [
 
     md("## Short RL run (GPU) — validate the full loop end-to-end (small steps)"),
     code("# ~3k steps just to prove the RL trains + a pool forms; real runs use 200k+\n"
-         "!python -m alphagen_ftmo.run --profile ftmo --seed 0 --steps 3000 --device cuda:0 2>&1 | tail -25"),
+         "# subprocess needs the alphagen clone + cwd on PYTHONPATH (notebook sys.path doesn't carry over)\n"
+         "!PYTHONPATH=alphagen:. python -m alphagen_ftmo.run --profile ftmo --seed 0 --steps 3000 --device cuda:0 2>&1 | tail -30"),
 ]
 
 nb = {"cells": cells,
