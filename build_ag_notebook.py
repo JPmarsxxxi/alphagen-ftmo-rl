@@ -62,9 +62,9 @@ cells = [
          "print('REWARD seam OK: net IC', round(ic,4), 'net rIC', round(ric,4))"),
 
     md("## Short RL run (GPU) — validate the full loop end-to-end (small steps)"),
-    code("# ~3k steps just to prove the RL trains + a pool forms; real runs use 200k+\n"
-         "# subprocess needs the alphagen clone + cwd on PYTHONPATH (notebook sys.path doesn't carry over)\n"
-         "!PYTHONPATH=alphagen:. python -m alphagen_ftmo.run --profile ftmo --seed 0 --steps 3000 --device cuda:0 2>&1 | tail -30"),
+    code("# REAL run: 200k steps on T4. RL learns; pool-marginal reward hunts uncorrelated,\n"
+         "# cost-surviving alphas. ~1-2 hr. subprocess needs alphagen + cwd on PYTHONPATH.\n"
+         "!PYTHONPATH=alphagen:. python -m alphagen_ftmo.run --profile ftmo --seed 0 --steps 200000 --device cuda:0 2>&1 | tail -40"),
 ]
 
 nb = {"cells": cells,

@@ -5,6 +5,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 NB = HERE / "alphagen_kaggle.ipynb"
 SLUG = "alphagen-ftmo"
+MACHINE_SHAPE = "NvidiaTeslaT4"   # API supports only NvidiaTeslaT4 / NvidiaTeslaP100 / Tpu1VmV38.
+# T4x2 is UI-only (not available via API). Single T4 = sm_75 (torch 2.10 OK); AlphaGen RL is single-GPU anyway.
 
 
 def kaggle(*a):
@@ -21,9 +23,10 @@ def main():
         "id": kid, "title": "alphagen-ftmo", "code_file": NB.name,
         "language": "python", "kernel_type": "notebook",
         "is_private": True, "enable_gpu": True, "enable_internet": True,
+        "machine_shape": MACHINE_SHAPE,
         "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
     }, indent=2))
-    r = kaggle("kernels", "push", "-p", str(HERE))
+    r = kaggle("kernels", "push", "-p", str(HERE), "--accelerator", MACHINE_SHAPE)
     print((r.stdout or r.stderr).strip())
     print(f"view: https://www.kaggle.com/code/{kid}")
     if "--wait" not in sys.argv:
